@@ -1,0 +1,15 @@
+cffi==2.1.1
+contourpy==1.4.0
+cryptography==51.0.1
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pycparser==3.12
+pyparsing==3.3.4
+python-dateutil==4.0.0

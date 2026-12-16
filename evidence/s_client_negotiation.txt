@@ -1,0 +1,84 @@
+# openssl s_client -starttls postgres, one block per configuration
+
+## pg18_default
+server ssl_groups = 'X25519:prime256v1'
+client -groups = (OpenSSL 3.5 default)
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg
+>>> TLS 1.3, Handshake [length 05f8], ClientHello
+<<< TLS 1.3, Handshake [length 007a], ServerHello
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+## x25519
+server ssl_groups = 'X25519'
+client -groups = X25519
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg -groups X25519
+>>> TLS 1.3, Handshake [length 0126], ClientHello
+<<< TLS 1.3, Handshake [length 007a], ServerHello
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+## x25519mlkem768
+server ssl_groups = 'X25519MLKEM768'
+client -groups = X25519MLKEM768
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg -groups X25519MLKEM768
+>>> TLS 1.3, Handshake [length 05be], ClientHello
+<<< TLS 1.3, Handshake [length 04ba], ServerHello
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+## mlkem768
+server ssl_groups = 'MLKEM768'
+client -groups = MLKEM768
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg -groups MLKEM768
+>>> TLS 1.3, Handshake [length 059e], ClientHello
+<<< TLS 1.3, Handshake [length 049a], ServerHello
+Negotiated TLS1.3 group: MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+## hrr_mismatch
+server ssl_groups = 'X25519MLKEM768'
+client -groups = *X25519:X25519MLKEM768
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg -groups *X25519:X25519MLKEM768
+>>> TLS 1.3, Handshake [length 0128], ClientHello
+<<< TLS 1.3, Handshake [length 0058], ServerHello
+>>> TLS 1.3, Handshake [length 05c8], ClientHello
+<<< TLS 1.3, Handshake [length 04ba], ServerHello
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+## pq_default_client
+server ssl_groups = 'X25519MLKEM768'
+client -groups = (OpenSSL 3.5 default)
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg
+>>> TLS 1.3, Handshake [length 05f8], ClientHello
+<<< TLS 1.3, Handshake [length 04ba], ServerHello
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+
+## fallback list (not benchmarked)
+server ssl_groups = 'X25519MLKEM768:X25519'
+client -groups = (OpenSSL 3.5 default)
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg
+>>> TLS 1.3, Handshake [length 05f8], ClientHello
+<<< TLS 1.3, Handshake [length 04ba], ServerHello
+Negotiated TLS1.3 group: X25519MLKEM768
+
+## fallback list (not benchmarked)
+server ssl_groups = 'X25519MLKEM768:X25519'
+client -groups = X25519
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg -groups X25519
+>>> TLS 1.3, Handshake [length 0126], ClientHello
+<<< TLS 1.3, Handshake [length 007a], ServerHello
+Peer Temp Key: X25519, 253 bits
+
+## fallback list (not benchmarked)
+server ssl_groups = 'X25519MLKEM768:X25519'
+client -groups = X25519:X25519MLKEM768
+$ openssl s_client -starttls postgres -connect 127.0.0.1:55432 -msg -groups X25519:X25519MLKEM768
+>>> TLS 1.3, Handshake [length 0128], ClientHello
+<<< TLS 1.3, Handshake [length 007a], ServerHello
+Peer Temp Key: X25519, 253 bits
+
+## server view (pg_stat_ssl; Postgres does not expose the key-exchange group)
+PostgreSQL 18.7 on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit|X25519MLKEM768|t|TLSv1.3|TLS_AES_256_GCM_SHA384|256

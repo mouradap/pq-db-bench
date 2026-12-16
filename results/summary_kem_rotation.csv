@@ -1,0 +1,6 @@
+scheme,wrapped_bytes,pub_raw_bytes,pub_der_bytes,priv_der_bytes,storage_per_1M_keys_MB,rewrap_us_per_dek_1core,rewrap_1M_seconds_1core,rewrap_us_per_dek_allcores,rewrap_1M_seconds_allcores
+aeskw,40,32,0,32,40.0,10.44,10.4,1.42,1.4
+x25519,72,32,44,48,72.0,125.06,125.1,16.34,16.3
+rsa3072,384,384,422,1766,384.0,939.65,939.7,125.31,125.3
+mlkem768,1128,1184,1206,2498,1128.0,90.95,91.0,12.16,12.2
+hybrid,1160,1216,1250,2546,1160.0,201.81,201.8,26.39,26.4

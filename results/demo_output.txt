@@ -1,0 +1,9 @@
+wrapped DEK stored: kem_ciphertext 1088 B + wrapped_dek 40 B
+encrypted + inserted 10000 rows in 0.11 s
+what the database sees: [(0, 'Ana', '5064b29cd61e92ace3b1d9b37d7d2c08...'), (1, 'Bruno', 'f2f1647afe2a28671bb7a8eeb9056883...')]
+decrypted with kek-v1: ['ana.0@example.com', 'bruno.1@example.com', 'hugo.7@example.com']
+tamper check: swapped ciphertext rejected (InvalidTag)
+KEK rotated v1 -> v2 in 0.49 ms (10000 rows untouched)
+decrypted with kek-v2: ['ana.0@example.com', 'hugo.7@example.com']
+old KEK after rotation: rejected (InvalidUnwrap)
+on-disk size: table_keys 32768 B, customers 1253376 B

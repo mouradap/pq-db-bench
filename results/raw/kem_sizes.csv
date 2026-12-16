@@ -1,0 +1,6 @@
+scheme,pub_raw_bytes,pub_der_bytes,priv_der_bytes,wrapped_bytes
+aeskw,32,0,32,40
+rsa3072,384,422,1766,384
+x25519,32,44,48,72
+mlkem768,1184,1206,2498,1128
+hybrid,1216,1250,2546,1160
